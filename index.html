@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas en el Mundo Real: Fibonacci y Primos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Matemáticas que resuelven problemas</h1>
+        <h2>Fibonacci y Números Primos en la vida real</h2>
+        <p class="autor"><strong>Estudiante:</strong> Proyecto de Brus Williams Choque Mamani</p>
+    </header>
+
+    <nav>
+        <button class="tab-btn active" onclick="switchTab('fibonacci-page')">Fibonacci: Población</button>
+        <button class="tab-btn" onclick="switchTab('primos-page')">Primos: Seguridad</button>
+    </nav>
+
+    <main class="container">
+        
+        <section id="fibonacci-page" class="tab-content active">
+            <div class="card">
+                <h3>Fibonacci en Crecimiento de Población</h3>
+                <p class="contexto">
+                    <strong>Contexto Real:</strong> La serie de Fibonacci permite modelar de forma idealizada el crecimiento biológico de poblaciones (como bacterias, conejos o plantas). Cada término representa la población en una etapa determinada, donde el crecimiento depende de las generaciones anteriores directas.
+                </p>
+                <p class="algoritmo">
+                    <strong>Algoritmo:</strong> Se inicia con dos variables simples ($a = 0, b = 1$). Mediante un ciclo iterativo, se calcula el siguiente término sumando los dos anteriores ($c = a + b$) de forma sucesiva sin usar vectores.
+                </p>
+                
+                <form id="form-fibonacci" onsubmit="event.preventDefault(); calcularFibonacci();">
+                    <label for="meses">Número de meses o etapas a simular:</label>
+                    <input type="number" id="meses" min="1" max="50" placeholder="Ej. 10" required>
+                    <button type="submit">Simular Crecimiento</button>
+                </form>
+
+                <div id="resultado-fibonacci" class="resultado-box hidden">
+                    <h4>Resultados de la Simulación:</h4>
+                    <div id="salida-fibonacci"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="primos-page" class="tab-content">
+            <div class="card">
+                <h3>Números Primos en Seguridad Informática</h3>
+                <p class="contexto">
+                    <strong>Contexto Real:</strong> En seguridad informática y criptografía, los números primos son la base para generar claves de cifrado. Verificar si un número es primo es el primer paso crítico para validar si un código puede servir como una clave básica de seguridad.
+                </p>
+                <p class="algoritmo">
+                    <strong>Algoritmo:</strong> Un número primo solo es divisible de forma exacta entre 1 y sí mismo. El programa recorre desde 1 hasta el número ingresado contando cuántas divisiones tienen residuo cero ($\%$). Si el contador final es igual a 2, el número es primo.
+                </p>
+                
+                <form id="form-primos" onsubmit="event.preventDefault(); verificarPrimo();">
+                    <label for="numero-seguridad">Ingresar código numérico / clave a verificar:</label>
+                    <input type="number" id="numero-seguridad" min="1" placeholder="Ej. 97" required>
+                    <button type="submit">Verificar Clave</button>
+                </form>
+
+                <div id="resultado-primos" class="resultado-box hidden">
+                    <h4>Estado de la Clave:</h4>
+                    <p id="salida-primos"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="conclusion">
+            <h3>Conclusión</h3>
+            <p>Las matemáticas aplicadas a través de la programación nos permiten estructurar soluciones lógicas a problemas reales: desde predecir comportamientos de la naturaleza y optimizar recursos con Fibonacci, hasta resguardar la privacidad de datos sensibles en la red mediante propiedades numéricas discretas como la primalidad.</p>
+        </div>
+        <hr>
+        <div class="enlaces">
+            <a href="https://github.com/[TuUsuario]/[TuRepositorio]" target="_blank">Repositorio GitHub</a> | 
+            <a href="https://[TuUsuario].github.io/[TuRepositorio]/" target="_blank">Sitio Web Publicado</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

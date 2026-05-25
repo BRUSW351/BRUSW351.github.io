@@ -1,0 +1,295 @@
+/* ==========================================
+   PALETA DE COLORES Y VARIABLES FUTURISTAS 
+   ========================================== */
+:root {
+    --bg-main: #0a0f1d;          /* Fondo oscuro profundo */
+    --bg-card: #111827;          /* Fondo de tarjetas (gris azulado oscuro) */
+    --primary-neon: #00f2ff;     /* Cian / Azul Neón brillante */
+    --secondary-neon: #9d4edd;   /* Morado Cyberpunk */
+    --accent-success: #00ff66;   /* Verde Neón (Matriz / Seguro) */
+    --accent-error: #ff0055;     /* Rojo/Rosa Neón (Alerta / Inseguro) */
+    --text-main: #e2e8f0;        /* Texto claro principal */
+    --text-muted: #8ea2bb;       /* Texto secundario atenuado */
+    --border-neon: rgba(0, 242, 255, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Courier New', Courier, monospace, 'Segoe UI'; /* Tipografía estilo código/terminal */
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    padding-bottom: 40px;
+    background-image: radial-gradient(circle at 50% 50%, #1e1b4b 0%, var(--bg-main) 80%);
+}
+
+/* --- Encabezado / Portada --- */
+header {
+    background-color: rgba(17, 24, 39, 0.85);
+    border-bottom: 2px solid var(--primary-neon);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+    text-align: center;
+    padding: 2.5rem 1rem;
+    position: relative;
+}
+
+header h1 {
+    font-size: 2.2rem;
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary-neon), 0 0 20px var(--primary-neon);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+header h2 {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+}
+
+.autor {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: var(--secondary-neon);
+    text-shadow: 0 0 5px var(--secondary-neon);
+}
+
+/* --- Navegación (Pestañas estilo terminal) --- */
+nav {
+    display: flex;
+    justify-content: center;
+    background-color: #0f172a;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-btn {
+    background: none;
+    border: none;
+    padding: 1.2rem 2.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    background-color: rgba(0, 242, 255, 0.05);
+}
+
+.tab-btn.active {
+    color: var(--primary-neon);
+    border-bottom: 4px solid var(--primary-neon);
+    background-color: var(--bg-card);
+    text-shadow: 0 0 8px var(--primary-neon);
+}
+
+/* --- Contenedor Principal --- */
+.container {
+    max-width: 850px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* --- Tarjetas (Cards Futuristas) --- */
+.card {
+    background: var(--bg-card);
+    padding: 2.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-neon);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(0, 242, 255, 0.05);
+}
+
+.card h3 {
+    margin-bottom: 1.2rem;
+    color: #fff;
+    font-size: 1.5rem;
+    border-bottom: 1px dashed var(--secondary-neon);
+    padding-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.contexto, .algoritmo {
+    font-size: 0.95rem;
+    margin-bottom: 1.2rem;
+    text-align: justify;
+    color: var(--text-main);
+}
+
+.contexto strong, .algoritmo strong {
+    color: var(--primary-neon);
+}
+
+/* --- Formularios e Inputs --- */
+form {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-weight: bold;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+input[type="number"] {
+    padding: 1rem;
+    background-color: #0f172a;
+    border: 1px solid var(--secondary-neon);
+    border-radius: 6px;
+    font-size: 1.1rem;
+    color: #fff;
+    font-family: monospace;
+    transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: var(--primary-neon);
+    box-shadow: 0 0 12px rgba(0, 242, 255, 0.4);
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, var(--secondary-neon), var(--primary-neon));
+    color: #fff;
+    border: none;
+    padding: 1rem;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(157, 78, 221, 0.4);
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 242, 255, 0.6);
+}
+
+/* --- Bloques de Resultados (Consolas de Respuesta) --- */
+.resultado-box {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background-color: #090d16;
+    border: 1px solid var(--primary-neon);
+    border-left: 6px solid var(--primary-neon);
+    border-radius: 6px;
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+}
+
+.resultado-box.hidden {
+    display: none;
+}
+
+.resultado-box h4 {
+    color: var(--primary-neon);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+
+.resultado-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    font-family: monospace;
+    font-size: 0.95rem;
+}
+
+/* --- Pie de Página (Footer) --- */
+footer {
+    max-width: 850px;
+    margin: 3rem auto 0 auto;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+.conclusion {
+    background: var(--bg-card);
+    padding: 1.8rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    margin-bottom: 2rem;
+    text-align: justify;
+}
+
+.conclusion h3 {
+    color: #fff;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+}
+
+hr {
+    margin-bottom: 1.5rem;
+    border: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.enlaces a {
+    color: var(--primary-neon);
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 0 0 5px rgba(0, 242, 255, 0.3);
+    margin: 0 10px;
+    transition: all 0.2s;
+}
+
+.enlaces a:hover {
+    color: #fff;
+    text-shadow: 0 0 10px var(--primary-neon);
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVO (Media Queries) 
+   ========================================== */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+    
+    nav {
+        flex-direction: column;
+    }
+    
+    .tab-btn {
+        padding: 1rem;
+        width: 100%;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    
+    .tab-btn.active {
+        border-bottom: none;
+        border-left: 4px solid var(--primary-neon);
+    }
+    
+    .card {
+        padding: 1.5rem;
+    }
+}
